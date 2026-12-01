@@ -1,0 +1,160 @@
+//@version=6
+indicator("RZD Multi-Asset Market Scanner | Paper Analysis", shorttitle="RZD Scanner", overlay=true, dynamic_requests=true)
+
+// Informational scanner only. It does not place orders.
+string scanTf = input.timeframe("60", "Scanner timeframe")
+int fastLen = input.int(20, "Fast EMA", minval=2)
+int slowLen = input.int(50, "Slow EMA", minval=3)
+int rsiLen = input.int(14, "RSI length", minval=2)
+int volLen = input.int(20, "Volume average", minval=2)
+bool showTable = input.bool(true, "Show scanner table")
+
+// Each symbol can use a different TradingView data feed. The display labels below
+// remain the requested names; mapped metal/equity symbols are USD price proxies.
+string symTRX = input.symbol("BINANCE:TRXUSDT", "TRXUSDT", group="SYMBOL MAP")
+string symSUI = input.symbol("BINANCE:SUIUSDT", "SUIUSDT", group="SYMBOL MAP")
+string symTON = input.symbol("BINANCE:TONUSDT", "TONUSDT", group="SYMBOL MAP")
+string symSHIB = input.symbol("BINANCE:SHIBUSDT", "SHIBUSDT", group="SYMBOL MAP")
+string symPEPE = input.symbol("BINANCE:PEPEUSDT", "PEPEUSDT", group="SYMBOL MAP")
+string symNEAR = input.symbol("BINANCE:NEARUSDT", "NEARUSDT", group="SYMBOL MAP")
+string symAPT = input.symbol("BINANCE:APTUSDT", "APTUSDT", group="SYMBOL MAP")
+string symARB = input.symbol("BINANCE:ARBUSDT", "ARBUSDT", group="SYMBOL MAP")
+string symOP = input.symbol("BINANCE:OPUSDT", "OPUSDT", group="SYMBOL MAP")
+string symUNI = input.symbol("BINANCE:UNIUSDT", "UNIUSDT", group="SYMBOL MAP")
+string symFIL = input.symbol("BINANCE:FILUSDT", "FILUSDT", group="SYMBOL MAP")
+string symXLM = input.symbol("BINANCE:XLMUSDT", "XLMUSDT", group="SYMBOL MAP")
+string symICP = input.symbol("BINANCE:ICPUSDT", "ICPUSDT", group="SYMBOL MAP")
+string symDASH = input.symbol("BINANCE:DASHUSDT", "DASHUSDT", group="SYMBOL MAP")
+string symXMR = input.symbol("BINANCE:XMRUSDT", "XMRUSDT", group="SYMBOL MAP")
+string symVET = input.symbol("BINANCE:VETUSDT", "VETUSDT", group="SYMBOL MAP")
+string symIOST = input.symbol("BINANCE:IOSTUSDT", "IOSTUSDT", group="SYMBOL MAP")
+string symWLD = input.symbol("BINANCE:WLDUSDT", "WLDUSDT", group="SYMBOL MAP")
+string symXAU = input.symbol("OANDA:XAUUSD", "XAUUSDT", group="SYMBOL MAP")
+string symXAG = input.symbol("OANDA:XAGUSD", "XAGUSDT", group="SYMBOL MAP")
+string symXPD = input.symbol("TVC:PALLADIUM", "XPDUSDT", group="SYMBOL MAP")
+string symINTC = input.symbol("NASDAQ:INTC", "INTCUSDT", group="SYMBOL MAP")
+string symNVDA = input.symbol("NASDAQ:NVDA", "NVDAUSDT", group="SYMBOL MAP")
+string symQQQ = input.symbol("NASDAQ:QQQ", "QQQUSDT", group="SYMBOL MAP")
+string symORDI = input.symbol("BINANCE:ORDIUSDT", "ORDIUSDT", group="SYMBOL MAP")
+string symZEC = input.symbol("BINANCE:ZECUSDT", "ZECUSDT", group="SYMBOL MAP")
+string symXTZ = input.symbol("BINANCE:XTZUSDT", "XTZUSDT", group="SYMBOL MAP")
+string symZEN = input.symbol("BINANCE:ZENUSDT", "ZENUSDT", group="SYMBOL MAP")
+string symRVN = input.symbol("BINANCE:RVNUSDT", "RVNUSDT", group="SYMBOL MAP")
+string symDOT = input.symbol("BINANCE:DOTUSDT", "DOTUSDT", group="SYMBOL MAP")
+string symTRUMP = input.symbol("BINANCE:TRUMPUSDT", "TRUMPUSDT", group="SYMBOL MAP")
+
+var string[] requestSymbols = array.from(
+    symTRX, symSUI, symTON, symSHIB, symPEPE,
+    symNEAR, symAPT, symARB, symOP, symUNI,
+    symFIL, symXLM, symICP, symDASH, symXMR,
+    symVET, symIOST, symWLD, symXAU, symXAG,
+    symXPD, symINTC, symNVDA, symQQQ, symORDI,
+    symZEC, symXTZ, symZEN, symRVN, symDOT, symTRUMP
+)
+var string[] displayNames = array.from(
+    "TRXUSDT", "SUIUSDT", "TONUSDT", "SHIBUSDT", "PEPEUSDT", "NEARUSDT", "APTUSDT", "ARBUSDT", "OPUSDT", "UNIUSDT", "FILUSDT", "XLMUSDT", "ICPUSDT", "DASHUSDT", "XMRUSDT", "VETUSDT", "IOSTUSDT", "WLDUSDT", "XAUUSDT", "XAGUSDT", "XPDUSDT", "INTCUSDT", "NVDAUSDT", "QQQUSDT", "ORDIUSDT", "ZECUSDT", "XTZUSDT", "ZENUSDT", "RVNUSDT", "DOTUSDT", "TRUMPUSDT"
+)
+
+f_metrics() =>
+    float emaFast = ta.ema(close, fastLen)
+    float emaSlow = ta.ema(close, slowLen)
+    float rsiValue = ta.rsi(close, rsiLen)
+    float atrValue = ta.atr(14)
+    float rocValue = ta.roc(close, 1)
+    float volAverage = ta.sma(volume, volLen)
+    [close, volume, emaFast, emaSlow, rsiValue, atrValue, rocValue, volAverage]
+
+var table scanTable = table.new(position.top_right, 8, 33, border_width=1, frame_color=color.new(color.silver, 55), border_color=color.new(color.gray, 75))
+var float[] prices = array.new_float()
+var float[] volumes = array.new_float()
+var float[] fastValues = array.new_float()
+var float[] slowValues = array.new_float()
+var float[] rsiValues = array.new_float()
+var float[] atrValues = array.new_float()
+var float[] rocValues = array.new_float()
+var float[] volumeAverages = array.new_float()
+
+array.clear(prices)
+array.clear(volumes)
+array.clear(fastValues)
+array.clear(slowValues)
+array.clear(rsiValues)
+array.clear(atrValues)
+array.clear(rocValues)
+array.clear(volumeAverages)
+
+// 31 unique request contexts; common Pine Script limit is 40 for most plans.
+for i = 0 to array.size(requestSymbols) - 1
+    string ticker = array.get(requestSymbols, i)
+    [px, vol, emaF, emaS, rsiV, atrV, rocV, volAvg] = request.security(
+         ticker, scanTf, f_metrics(),
+         gaps=barmerge.gaps_off,
+         lookahead=barmerge.lookahead_off,
+         ignore_invalid_symbol=true,
+         calc_bars_count=250
+     )
+    array.push(prices, px)
+    array.push(volumes, vol)
+    array.push(fastValues, emaF)
+    array.push(slowValues, emaS)
+    array.push(rsiValues, rsiV)
+    array.push(atrValues, atrV)
+    array.push(rocValues, rocV)
+    array.push(volumeAverages, volAvg)
+
+if barstate.islast and showTable
+    color headBg = color.rgb(39, 45, 55)
+    color rowBg = color.new(color.rgb(18, 23, 31), 5)
+    table.cell(scanTable, 0, 0, "SYMBOL", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 1, 0, "PRICE", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 2, 0, "RSI", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 3, 0, "REL VOL", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 4, 0, "TREND", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 5, 0, "BIAS", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 6, 0, "SCORE", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 7, 0, "DATA", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+
+    for i = 0 to array.size(displayNames) - 1
+        int row = i + 1
+        string tickerName = array.get(displayNames, i)
+        float px = array.get(prices, i)
+        float vol = array.get(volumes, i)
+        float emaF = array.get(fastValues, i)
+        float emaS = array.get(slowValues, i)
+        float rsiV = array.get(rsiValues, i)
+        float rocV = array.get(rocValues, i)
+        float volAvg = array.get(volumeAverages, i)
+        bool valid = not na(px) and not na(emaF) and not na(emaS) and not na(rsiV)
+        float relVol = valid and not na(volAvg) and volAvg > 0 ? vol / volAvg : na
+        int score = 0
+        if valid
+            score += px > emaS ? 1 : -1
+            score += emaF > emaS ? 1 : -1
+            score += rsiV >= 55 ? 1 : rsiV <= 45 ? -1 : 0
+            score += rocV > 0 ? 1 : rocV < 0 ? -1 : 0
+            score += not na(relVol) and relVol >= 1.2 ? (rocV >= 0 ? 1 : -1) : 0
+        string bias = not valid ? "UNAVAILABLE" : score >= 2 ? "BULLISH" : score <= -2 ? "BEARISH" : "NEUTRAL"
+        string trend = not valid ? "—" : emaF > emaS ? "UP" : emaF < emaS ? "DOWN" : "FLAT"
+        int confidence = valid ? math.min(95, 50 + math.abs(score) * 9) : 0
+        color biasColor = bias == "BULLISH" ? color.lime : bias == "BEARISH" ? color.rgb(255, 91, 105) : color.silver
+        color trendColor = trend == "UP" ? color.lime : trend == "DOWN" ? color.rgb(255, 91, 105) : color.silver
+        table.cell(scanTable, 0, row, tickerName, bgcolor=rowBg, text_color=color.white, text_size=size.tiny)
+        table.cell(scanTable, 1, row, valid ? str.tostring(px, format.mintick) : "—", bgcolor=rowBg, text_color=color.white, text_size=size.tiny)
+        table.cell(scanTable, 2, row, valid ? str.tostring(rsiV, "#.0") : "—", bgcolor=rowBg, text_color=color.silver, text_size=size.tiny)
+        table.cell(scanTable, 3, row, not na(relVol) ? str.tostring(relVol, "#.00") + "x" : "—", bgcolor=rowBg, text_color=color.silver, text_size=size.tiny)
+        table.cell(scanTable, 4, row, trend, bgcolor=rowBg, text_color=trendColor, text_size=size.tiny)
+        table.cell(scanTable, 5, row, bias, bgcolor=rowBg, text_color=biasColor, text_size=size.tiny)
+        table.cell(scanTable, 6, row, valid ? str.tostring(confidence) + "/100" : "—", bgcolor=rowBg, text_color=color.silver, text_size=size.tiny)
+        table.cell(scanTable, 7, row, valid ? "OK" : "N/A", bgcolor=rowBg, text_color=valid ? color.lime : color.orange, text_size=size.tiny)
+
+    table.cell(scanTable, 0, 32, "FINAL GATE", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 1, 32, "WAIT", bgcolor=color.new(color.orange, 65), text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 2, 32, "PAPER", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 3, 32, "NO ORDERS", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 4, 32, "OOS", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 5, 32, "NOT VERIFIED", bgcolor=headBg, text_color=color.orange, text_size=size.tiny)
+    table.cell(scanTable, 6, 32, "VALIDATION", bgcolor=headBg, text_color=color.white, text_size=size.tiny)
+    table.cell(scanTable, 7, 32, "REQUIRED", bgcolor=headBg, text_color=color.orange, text_size=size.tiny)
+
+if barstate.islast and not showTable
+    table.clear(scanTable, 0, 0, 7, 32)

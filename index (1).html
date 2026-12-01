@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d11">
+  <meta name="description" content="RZD Market Intelligence — dashboard analisis pasar dan simulasi paper trading.">
+  <title>RZD Market Intelligence</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b0f;--panel:#11151b;--panel2:#171c24;--line:#2b333f;--muted:#8e9aa9;--text:#e8edf3;--silver:#c5ccd5;--green:#66e0ad;--red:#ff7484;--amber:#efc16e;--blue:#90b6e8;--shadow:0 18px 50px #0008}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 75% -10%,#29323e55,transparent 65%),radial-gradient(700px 500px at -10% 30%,#1a253355,transparent 65%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1600px;margin:auto;padding:22px 26px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border:1px solid #8997a8;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#313b49,#131820 70%);box-shadow:inset 0 1px #ffffff30,0 8px 28px #0008;color:#f5f7fa;font-weight:900;letter-spacing:-2px;font-size:18px}.brand h1{font-size:17px;letter-spacing:.12em;margin:0;font-weight:800}.brand p{color:var(--muted);font-size:11px;margin:3px 0 0;letter-spacing:.09em}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#111720;border-radius:999px;padding:8px 12px;color:var(--silver);font-size:11px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px currentColor}.dot.live{background:var(--green)}.btn{border:1px solid #566171;background:linear-gradient(135deg,#303a47,#181f29);color:#f4f6f9;border-radius:10px;padding:9px 13px;font-weight:700;font-size:12px;box-shadow:inset 0 1px #ffffff17}.btn:hover{filter:brightness(1.16)}.hero{border:1px solid #404a58;border-radius:18px;background:linear-gradient(118deg,#202833 0%,#131922 45%,#0e1218 100%);padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:16px}.hero:after{content:"";position:absolute;right:-80px;top:-150px;width:420px;height:420px;border:1px solid #dce5f01c;border-radius:50%;box-shadow:0 0 0 35px #ffffff05,0 0 0 75px #ffffff03}.hero-kicker{color:#aeb9c8;font-size:10px;letter-spacing:.22em;font-weight:800}.hero h2{font-size:clamp(23px,3vw,36px);letter-spacing:.025em;margin:7px 0 5px;line-height:1.1}.hero p{color:#aab4c1;max-width:720px;margin:0;font-size:12px}.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;position:relative;z-index:1}.hero-tag{font-size:10px;letter-spacing:.13em;border:1px solid #667386;border-radius:8px;padding:8px 10px;color:#d6dce4;background:#ffffff08;white-space:nowrap}.notice{border:1px solid #735d36;background:#2c2418;color:#e7c98c;border-radius:11px;padding:10px 13px;font-size:11px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{border:1px solid var(--line);background:linear-gradient(150deg,#151a22,#0f1319);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:14px 16px}.stat-label{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.stat-value{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:5px}.stat-foot{font-size:10px;color:var(--muted);margin-top:2px}.grid-main{display:grid;grid-template-columns:minmax(450px,1.06fr) minmax(470px,.94fr);gap:14px;align-items:start}.panel{padding:16px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-title{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.panel-sub{font-size:10px;color:var(--muted);margin-top:3px}.search-row{display:flex;gap:8px;align-items:center}.control{background:#0b0f15;border:1px solid #303a47;border-radius:9px;color:var(--text);padding:9px 10px;outline:none;min-width:0}.control:focus{border-color:#879bb6}.control.search{width:170px}.control.small{padding:8px 9px;font-size:11px}.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.filter{border:1px solid var(--line);background:#111720;color:#9ba7b5;border-radius:7px;padding:6px 9px;font-size:10px}.filter.active{color:#f1f4f7;border-color:#8593a5;background:#29313d}.table-wrap{overflow:auto;max-height:650px;border:1px solid #26303a;border-radius:10px}.market-table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}.market-table th{position:sticky;top:0;background:#1c232d;color:#aeb8c5;text-align:right;letter-spacing:.08em;font-size:9px;padding:10px 9px;z-index:2}.market-table th:first-child,.market-table td:first-child{text-align:left}.market-table td{text-align:right;border-top:1px solid #202833;padding:9px;color:#d5dce5;white-space:nowrap}.market-table tr{cursor:pointer}.market-table tbody tr:hover{background:#202934}.market-table tr.selected{background:#293440}.asset-name{font-weight:800;color:#edf1f5}.asset-group{display:block;color:#778596;font-size:9px;margin-top:1px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.neutral{color:var(--silver)!important}.warn{color:var(--amber)!important}.signal-long{color:var(--green)!important;border-color:#3b8c6b!important}.signal-short{color:var(--red)!important;border-color:#9b4551!important}.signal-wait{color:var(--amber)!important;border-color:#80683c!important}.tag{display:inline-block;border:1px solid currentColor;border-radius:5px;padding:2px 5px;font-size:9px;letter-spacing:.04em}.muted{color:var(--muted)}.chart-panel{padding:0;overflow:hidden}.chart-panel .panel-head{padding:16px 16px 0}.chart-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chart-box{height:490px;min-height:400px;width:100%;padding:0 10px 10px}.tradingview-widget-container{height:100%;width:100%}.tradingview-widget-container__widget{height:calc(100% - 25px);width:100%}.tradingview-widget-copyright{font-size:9px;text-align:center;color:#738092;height:20px}.tradingview-widget-copyright a{color:#98a7ba;text-decoration:none}.right-stack{display:grid;gap:14px}.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mini{padding:11px;background:#0d1218;border:1px solid #27313c;border-radius:10px;min-width:0}.mini-label{font-size:9px;color:var(--muted);letter-spacing:.11em;text-transform:uppercase}.mini-value{font-size:15px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}.mini-foot{font-size:9px;color:var(--muted);margin-top:3px}.section-label{font-size:10px;letter-spacing:.13em;color:#aab5c2;font-weight:800;margin:17px 0 9px;text-transform:uppercase}.stage-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.stage{border:1px solid #303a46;background:#10151c;border-radius:8px;padding:8px 7px;min-height:57px}.stage b{display:block;font-size:9px;line-height:1.3}.stage span{display:block;color:var(--muted);font-size:8px;margin-top:5px}.stage.ok{border-color:#315a4b}.stage.ok span{color:var(--green)}.stage.wait{border-color:#715b36}.stage.wait span{color:var(--amber)}.evidence{display:grid;gap:7px}.evidence-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #232c36;font-size:10px}.evidence-row:last-child{border:0}.agent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.agent{padding:9px;background:#0e1319;border:1px solid #26303a;border-radius:8px}.agent b{font-size:9px;display:block}.agent span{font-size:9px;color:var(--muted)}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.data-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.data-item{border:1px solid #28313c;background:#0e1319;border-radius:8px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px}.footer{color:#758292;font-size:10px;text-align:center;padding:24px 5px 0}.footer a{color:#9eafc4}.loading{padding:20px;color:var(--muted);text-align:center}.no-data{color:var(--amber)}.small-note{font-size:10px;color:var(--muted);line-height:1.55}.selected-title{font-size:17px;font-weight:800}.mobile-only{display:none}
+    @media(max-width:1080px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}.chart-box{height:430px}.bottom-grid{grid-template-columns:1fr}}
+    @media(max-width:680px){.shell{padding:14px 11px 28px}.topbar{align-items:flex-start}.brand h1{font-size:14px}.top-actions{justify-content:flex-end}.top-actions .pill:first-child{display:none}.hero{padding:17px}.hero-row{align-items:flex-start;flex-direction:column}.hero-tag{white-space:normal}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px}.stat-value{font-size:19px}.grid-main{display:block}.grid-main>.panel{margin-bottom:12px}.right-stack{display:grid;grid-template-columns:1fr}.panel{padding:12px}.panel-head{align-items:flex-start;flex-direction:column}.search-row{width:100%}.control.search{flex:1;width:100%}.chart-box{height:370px;min-height:340px;padding:0 4px 8px}.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-list{grid-template-columns:1fr}.bottom-grid{display:block}.bottom-grid>.panel{margin-bottom:12px}.mobile-only{display:block}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">RZD</div>
+        <div><h1>RZD MARKET INTELLIGENCE</h1><p>QUANTITATIVE MARKET MONITOR · EDUCATION MODE</p></div>
+      </div>
+      <div class="top-actions">
+        <div class="pill"><span class="dot" id="connectionDot"></span><span id="connectionText">CONNECTING MARKET DATA</span></div>
+        <div class="pill" id="clock">--:--:-- WIB</div>
+        <button class="btn" id="refreshBtn" type="button">↻ REFRESH DATA</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <div class="hero-kicker">RZD · MULTI-ASSET RESEARCH TERMINAL</div>
+          <h2>Market structure. Evidence. Discipline.</h2>
+          <p>Watchlist multi-aset dengan data pasar yang tersedia, pembacaan indikator, dan gerbang validasi yang konservatif. Bias indikator bukan instruksi transaksi.</p>
+        </div>
+        <div class="hero-tag">PAPER MODE · NO LIVE ORDERS · NO PROFIT GUARANTEE</div>
+      </div>
+    </section>
+
+    <div class="notice"><b>PERINGATAN DATA:</b> Binance Spot hanya menyediakan pasangan yang memang terdaftar di exchange tersebut. Berita, sentimen, dominasi BTC, order book, funding, open interest, on-chain, dan fundamental tidak akan diisi dengan angka rekaan. Dashboard menampilkan setup <b>LONG</b> dan <b>SHORT</b>; keputusan final tetap <b>WAIT</b> sampai validasi independen lengkap.</div>
+
+    <section class="stats">
+      <div class="stat"><div class="stat-label">Watchlist symbols</div><div class="stat-value" id="assetCount">31</div><div class="stat-foot">Simbol sesuai daftar pengguna</div></div>
+      <div class="stat"><div class="stat-label">Live Binance pairs</div><div class="stat-value" id="liveCount">—</div><div class="stat-foot">Pasangan yang tersedia dan aktif</div></div>
+      <div class="stat"><div class="stat-label">Data unavailable</div><div class="stat-value" id="missingCount">—</div><div class="stat-foot">Bukan berarti harga = 0</div></div>
+      <div class="stat"><div class="stat-label">LONG setups</div><div class="stat-value positive" id="longCount">—</div><div class="stat-foot">Screening teknikal</div></div>
+      <div class="stat"><div class="stat-label">SHORT setups</div><div class="stat-value negative" id="shortCount">—</div><div class="stat-foot">Screening teknikal</div></div>
+      <div class="stat"><div class="stat-label">Final decision gate</div><div class="stat-value warn">WAIT</div><div class="stat-foot">Validation chain belum lengkap</div></div>
+    </section>
+
+    <main class="grid-main">
+      <section class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Live watchlist</div><div class="panel-sub">Data feed: Binance Spot · WIB · pilih simbol untuk membuka chart</div></div>
+          <div class="search-row"><input class="control search" id="searchInput" type="search" placeholder="Cari simbol..." aria-label="Cari simbol"><select class="control small" id="intervalSelect" aria-label="Timeframe"><option value="1m">1m</option><option value="5m">5m</option><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1D</option></select></div>
+        </div>
+        <div class="filter-row" id="filters">
+          <button class="filter active" data-filter="ALL">ALL</button><button class="filter" data-filter="CRYPTO">CRYPTO</button><button class="filter" data-filter="METALS">METALS</button><button class="filter" data-filter="EQUITIES">EQUITIES</button>
+        </div>
+        <div class="table-wrap">
+          <table class="market-table"><thead><tr><th>ASSET</th><th>LAST PRICE</th><th>24H</th><th>QUOTE VOL</th><th>RSI</th><th>BIAS</th><th>SETUP</th><th>DATA</th></tr></thead><tbody id="marketRows"><tr><td colspan="8" class="loading">Memuat data pasar...</td></tr></tbody></table>
+        </div>
+        <p class="small-note" style="margin:10px 2px 0">Harga dan volume berasal dari feed publik exchange; dapat berubah, tertunda, atau tidak tersedia. Quote volume hanya proksi aktivitas, bukan pengganti order book atau ukuran likuiditas penuh.</p>
+      </section>
+
+      <div class="right-stack">
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div><div class="panel-title">TradingView advanced chart</div><div class="panel-sub">Chart pilihan · ubah exchange/simbol melalui toolbar chart bila feed default tidak tersedia</div></div>
+            <div class="chart-meta"><span class="selected-title" id="selectedSymbol">TRXUSDT</span><span class="tag warn">PAPER RESEARCH</span></div>
+          </div>
+          <div class="chart-box" id="tvChart"><div class="loading">Memuat chart TradingView...</div></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><div><div class="panel-title">Selected asset analysis</div><div class="panel-sub" id="selectedSub">LONG / SHORT setup berbasis indikator · paper analysis</div></div><span class="tag warn" id="selectedGate">WAIT</span></div>
+          <div class="insight-grid">
+            <div class="mini"><div class="mini-label">Market bias</div><div class="mini-value" id="selectedBias">—</div><div class="mini-foot">EMA + RSI + momentum</div></div>
+            <div class="mini"><div class="mini-label">Indicator score</div><div class="mini-value" id="selectedScore">—</div><div class="mini-foot">Skor aturan, bukan peluang</div></div>
+            <div class="mini"><div class="mini-label">RSI 14</div><div class="mini-value" id="selectedRsi">—</div><div class="mini-foot">Timeframe terpilih</div></div>
+            <div class="mini"><div class="mini-label">ATR / price</div><div class="mini-value" id="selectedAtr">—</div><div class="mini-foot">Proksi volatilitas</div></div>
+            <div class="mini"><div class="mini-label">Regime</div><div class="mini-value" id="selectedRegime">—</div><div class="mini-foot">Heuristik EMA + ATR</div></div>
+            <div class="mini"><div class="mini-label">Data quality</div><div class="mini-value" id="selectedQuality">—</div><div class="mini-foot">Jumlah candle tersedia</div></div>
+            <div class="mini"><div class="mini-label">Trade setup</div><div class="mini-value" id="selectedSetup">—</div><div class="mini-foot">LONG / SHORT / WAIT</div></div>
+            <div class="mini"><div class="mini-label">Illustrative stop</div><div class="mini-value" id="selectedStop">—</div><div class="mini-foot">2 × ATR · paper only</div></div>
+            <div class="mini"><div class="mini-label">Illustrative target</div><div class="mini-value" id="selectedTarget">—</div><div class="mini-foot">4 × ATR · 2R example</div></div>
+          </div>
+          <div class="section-label">Validation chain · mandatory gate</div>
+          <div class="stage-list">
+            <div class="stage ok"><b>01 · MARKET DATA</b><span id="stageMarket">LOADING</span></div>
+            <div class="stage wait"><b>02 · TIMESTAMP</b><span>PARTIAL CHECK</span></div>
+            <div class="stage wait"><b>03 · BACKTEST</b><span>NOT RUN HERE</span></div>
+            <div class="stage wait"><b>04 · WALK-FORWARD</b><span>NOT RUN</span></div>
+            <div class="stage wait"><b>05 · OUT-OF-SAMPLE</b><span>NOT VERIFIED</span></div>
+            <div class="stage wait"><b>06 · MONTE CARLO</b><span>NOT RUN</span></div>
+            <div class="stage wait"><b>07 · ROBUSTNESS</b><span>NOT RUN</span></div>
+            <div class="stage wait"><b>08 · FINAL GATE</b><span>WAIT</span></div>
+          </div>
+          <div class="section-label">Risk / evidence snapshot</div>
+          <div class="evidence">
+            <div class="evidence-row"><span>Momentum & trend</span><b id="evidenceTrend">DATA PENDING</b></div>
+            <div class="evidence-row"><span>Volume activity proxy</span><b id="evidenceVolume">DATA PENDING</b></div>
+            <div class="evidence-row"><span>Market regime</span><b id="evidenceRegime">DATA PENDING</b></div>
+            <div class="evidence-row"><span>News / sentiment / events</span><b class="warn">DATA UNAVAILABLE</b></div>
+            <div class="evidence-row"><span>Fundamentals / cash flow / debt</span><b class="warn">LIMITED / N.A.</b></div>
+            <div class="evidence-row"><span>Order book / funding / OI</span><b class="warn">DATA UNAVAILABLE</b></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <section class="bottom-grid">
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">Analytical agents 01–15</div><div class="panel-sub">Rule-based lenses and data coverage; not independent AI services</div></div><span class="tag warn">NO AI API CONNECTED</span></div>
+        <div class="agent-grid" id="agentGrid"></div>
+        <p class="small-note" style="margin:10px 0 0">Modul yang membutuhkan sumber khusus (on-chain, makro, sentimen, laporan keuangan, funding, open interest, dominasi BTC) tetap berstatus terbatas atau tidak tersedia.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">Data coverage & limitations</div><div class="panel-sub">Pemisahan fakta feed dan data yang belum tersedia</div></div></div>
+        <div class="data-list">
+          <div class="data-item"><span>Price / OHLCV</span><b class="positive">WHEN AVAILABLE</b></div>
+          <div class="data-item"><span>24h volume / change</span><b class="positive">WHEN AVAILABLE</b></div>
+          <div class="data-item"><span>EMA / RSI / ATR</span><b class="positive">CALCULATED</b></div>
+          <div class="data-item"><span>BTC dominance</span><b class="warn">UNAVAILABLE</b></div>
+          <div class="data-item"><span>On-chain / adoption</span><b class="warn">UNAVAILABLE</b></div>
+          <div class="data-item"><span>News / sentiment</span><b class="warn">UNAVAILABLE</b></div>
+          <div class="data-item"><span>Revenue / cash flow / debt</span><b class="warn">LIMITED</b></div>
+          <div class="data-item"><span>Intrinsic value</span><b class="warn">NOT ESTIMATED</b></div>
+          <div class="data-item"><span>Walk-forward / OOS</span><b class="warn">NOT RUN</b></div>
+          <div class="data-item"><span>Monte Carlo 10,000+</span><b class="warn">NOT RUN</b></div>
+        </div>
+        <div class="section-label">Period requested: 2022–2030</div>
+        <p class="small-note">Dashboard memproses candle terbaru yang dapat disediakan feed. Untuk backtest historis, gunakan Pine Strategy Tester. Data 2027–2030 belum ada karena merupakan periode masa depan pada 1 Desember 2026. Jangan mengisi data masa depan dengan perkiraan.</p>
+      </div>
+    </section>
+
+    <footer class="footer">RZD MARKET INTELLIGENCE · EDUCATIONAL PAPER MODE · NOT FINANCIAL ADVICE · NO LIVE ORDER ROUTING<br>Market data by public exchange endpoints; chart widget by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>.</footer>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+    const API = 'https://api.binance.com/api/v3';
+    const assets = [
+      {s:'TRXUSDT',g:'CRYPTO'},{s:'SUIUSDT',g:'CRYPTO'},{s:'TONUSDT',g:'CRYPTO'},{s:'SHIBUSDT',g:'CRYPTO'},{s:'PEPEUSDT',g:'CRYPTO'},
+      {s:'NEARUSDT',g:'CRYPTO'},{s:'APTUSDT',g:'CRYPTO'},{s:'ARBUSDT',g:'CRYPTO'},{s:'OPUSDT',g:'CRYPTO'},{s:'UNIUSDT',g:'CRYPTO'},
+      {s:'FILUSDT',g:'CRYPTO'},{s:'XLMUSDT',g:'CRYPTO'},{s:'ICPUSDT',g:'CRYPTO'},{s:'DASHUSDT',g:'CRYPTO'},{s:'XMRUSDT',g:'CRYPTO'},
+      {s:'VETUSDT',g:'CRYPTO'},{s:'IOSTUSDT',g:'CRYPTO'},{s:'WLDUSDT',g:'CRYPTO'},{s:'XAUUSDT',g:'METALS'},{s:'XAGUSDT',g:'METALS'},
+      {s:'XPDUSDT',g:'METALS'},{s:'INTCUSDT',g:'EQUITIES'},{s:'NVDAUSDT',g:'EQUITIES'},{s:'QQQUSDT',g:'EQUITIES'},{s:'ORDIUSDT',g:'CRYPTO'},
+      {s:'ZECUSDT',g:'CRYPTO'},{s:'XTZUSDT',g:'CRYPTO'},{s:'ZENUSDT',g:'CRYPTO'},{s:'RVNUSDT',g:'CRYPTO'},{s:'DOTUSDT',g:'CRYPTO'},{s:'TRUMPUSDT',g:'CRYPTO'}
+    ];
+    const tvOverrides = {
+      XAUUSDT:'OANDA:XAUUSD', XAGUSDT:'OANDA:XAGUSD', XPDUSDT:'TVC:PALLADIUM',
+      INTCUSDT:'NASDAQ:INTC', NVDAUSDT:'NASDAQ:NVDA', QQQUSDT:'NASDAQ:QQQ'
+    };
+    const agentNames = [
+      ['01','Price Action','OHLCV'],['02','Technical','EMA / RSI'],['03','Momentum','ROC'],['04','Volatility','ATR'],['05','Volume','Quote volume'],
+      ['06','Market Regime','Heuristic'],['07','Cycle Analyst','LIMITED'],['08','BTC / Alt Relation','LIMITED'],['09','Liquidity','Volume proxy'],['10','Backtest Analyst','Pine Tester'],
+      ['11','On-chain Analyst','UNAVAILABLE'],['12','Macro Analyst','UNAVAILABLE'],['13','Sentiment Analyst','UNAVAILABLE'],['14','Fundamental Analyst','LIMITED'],['15','Event / News','UNAVAILABLE']
+    ];
+    const state = new Map(assets.map(a => [a.s, {...a, bars:[], ticker:null, available:false, error:null}]));
+    let selected = 'TRXUSDT';
+    let filter = 'ALL';
+    let interval = '1h';
+    let socket = null;
+    let reconnectTimer = null;
+    let retryTimer = null;
+
+    const $ = id => document.getElementById(id);
+    const fmt = (n, max=6) => Number.isFinite(n) ? new Intl.NumberFormat('en-US',{maximumFractionDigits:max}).format(n) : '—';
+    const pct = n => Number.isFinite(n) ? `${n>0?'+':''}${n.toFixed(2)}%` : '—';
+    const timeNow = () => new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' WIB';
+
+    function setConnection(ok, label) {
+      $('connectionDot').classList.toggle('live', !!ok);
+      $('connectionText').textContent = label;
+    }
+    function tvInterval(value) { return ({'1m':'1','5m':'5','15m':'15','1h':'60','4h':'240','1d':'D'})[value] || '60'; }
+    function tvSymbol(symbol) { return tvOverrides[symbol] || `BINANCE:${symbol}`; }
+
+    function mountChart(symbol) {
+      const host = $('tvChart');
+      host.innerHTML = '';
+      const outer = document.createElement('div');
+      outer.className = 'tradingview-widget-container';
+      const widget = document.createElement('div');
+      widget.className = 'tradingview-widget-container__widget';
+      outer.appendChild(widget);
+      const copyright = document.createElement('div');
+      copyright.className = 'tradingview-widget-copyright';
+      copyright.innerHTML = '<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView chart</a>';
+      outer.appendChild(copyright);
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.textContent = JSON.stringify({
+        autosize:true, symbol:tvSymbol(symbol), interval:tvInterval(interval), timezone:'Asia/Jakarta',
+        theme:'dark', style:'1', locale:'en', allow_symbol_change:true,
+        calendar:false, hide_side_toolbar:true, hide_top_toolbar:false, hide_legend:false,
+        hide_volume:false, save_image:false, withdateranges:true, details:false,
+        backgroundColor:'#10151c', gridColor:'rgba(140,155,175,0.08)',
+        support_host:'https://www.tradingview.com'
+      });
+      outer.appendChild(script);
+      host.appendChild(outer);
+      $('selectedSymbol').textContent = symbol;
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url, {cache:'no-store'});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }
+    async function pool(items, workers, fn) {
+      let next = 0;
+      const runners = Array.from({length:Math.min(workers,items.length)}, async () => {
+        while (next < items.length) {
+          const index = next++;
+          await fn(items[index], index);
+        }
+      });
+      await Promise.all(runners);
+    }
+    function parseKlines(rows) {
+      return rows.map(k => ({t:Number(k[0]),o:Number(k[1]),h:Number(k[2]),l:Number(k[3]),c:Number(k[4]),v:Number(k[5]),q:Number(k[7])}));
+    }
+
+    async function loadOne(asset, full) {
+      const item = state.get(asset.s);
+      try {
+        const [ticker, candles] = await Promise.all([
+          fetchJson(`${API}/ticker/24hr?symbol=${asset.s}`),
+          fetchJson(`${API}/klines?symbol=${asset.s}&interval=${interval}&limit=240`)
+        ]);
+        item.ticker = ticker;
+        item.bars = parseKlines(candles);
+        item.available = item.bars.length > 0;
+        item.error = null;
+      } catch (error) {
+        item.available = false;
+        item.error = error.message || 'Unavailable';
+      }
+    }
+    async function reloadMarket(full=true) {
+      clearTimeout(retryTimer);
+      setConnection(false, 'FETCHING MARKET DATA');
+      $('marketRows').innerHTML = '<tr><td colspan="8" class="loading">Memuat feed pasar. Simbol yang tidak terdaftar akan ditandai N/A.</td></tr>';
+      const list = assets.filter(a => a.g === 'CRYPTO');
+      await pool(list, 5, async asset => {
+        if (full || !state.get(asset.s).available) await loadOne(asset, full);
+        else {
+          const item = state.get(asset.s);
+          try {
+            const candles = await fetchJson(`${API}/klines?symbol=${asset.s}&interval=${interval}&limit=240`);
+            item.bars = parseKlines(candles);
+          } catch (error) { item.error = error.message || 'Unavailable'; }
+        }
+      });
+      renderAll();
+      startSocket();
+      retryTimer = setTimeout(() => {
+        const active = [...state.values()].filter(a => a.available).length;
+        if (!active) setConnection(false, 'NO LIVE PAIRS — CHECK CONNECTION');
+      }, 1000);
+    }
+
+    function closeSocket() {
+      clearTimeout(reconnectTimer);
+      if (socket) { socket.onclose = null; socket.close(); socket = null; }
+    }
+    function startSocket() {
+      closeSocket();
+      const available = [...state.values()].filter(a => a.available);
+      if (!available.length) { setConnection(false, 'NO BINANCE PAIRS AVAILABLE'); return; }
+      const streams = [];
+      available.forEach(a => {
+        streams.push(`${a.s.toLowerCase()}@ticker`);
+        streams.push(`${a.s.toLowerCase()}@kline_${interval}`);
+      });
+      try {
+        socket = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams.join('/')}`);
+        socket.onopen = () => setConnection(true, 'LIVE · BINANCE SPOT');
+        socket.onmessage = event => {
+          try {
+            const packet = JSON.parse(event.data);
+            const d = packet.data || packet;
+            const item = state.get(d.s);
+            if (!item) return;
+            if (d.e === '24hrTicker') {
+              item.ticker = {
+                lastPrice:d.c, priceChangePercent:d.P, quoteVolume:d.q,
+                volume:d.v, closeTime:d.C
+              };
+            } else if (d.e === 'kline' && d.k) {
+              const k = d.k;
+              const bar = {t:Number(k.t),o:Number(k.o),h:Number(k.h),l:Number(k.l),c:Number(k.c),v:Number(k.v),q:Number(k.q)};
+              const last = item.bars[item.bars.length-1];
+              if (last && last.t === bar.t) item.bars[item.bars.length-1] = bar;
+              else item.bars.push(bar);
+              if (item.bars.length > 260) item.bars.shift();
+            }
+            renderAll();
+          } catch (_) { /* Ignore malformed public stream message. */ }
+        };
+        socket.onerror = () => setConnection(false, 'STREAM INTERRUPTED');
+        socket.onclose = () => {
+          setConnection(false, 'RECONNECTING STREAM');
+          reconnectTimer = setTimeout(startSocket, 5000);
+        };
+      } catch (_) { setConnection(false, 'WEBSOCKET UNAVAILABLE'); }
+    }
+
+    function ema(values, period) {
+      if (values.length < period) return NaN;
+      const k = 2/(period+1);
+      let result = values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+      for (let i=period;i<values.length;i++) result = values[i]*k + result*(1-k);
+      return result;
+    }
+    function rsi(values, period=14) {
+      if (values.length <= period) return NaN;
+      let gains=0, losses=0;
+      for(let i=values.length-period;i<values.length;i++) {
+        const diff=values[i]-values[i-1];
+        if(diff>0) gains+=diff; else losses-=diff;
+      }
+      if(losses===0) return gains===0?50:100;
+      const rs=(gains/period)/(losses/period);
+      return 100-(100/(1+rs));
+    }
+    function atr(bars, period=14) {
+      if(bars.length <= period) return NaN;
+      const trs=[];
+      for(let i=bars.length-period;i<bars.length;i++) {
+        const prev=bars[i-1].c;
+        trs.push(Math.max(bars[i].h-bars[i].l,Math.abs(bars[i].h-prev),Math.abs(bars[i].l-prev)));
+      }
+      return trs.reduce((a,b)=>a+b,0)/trs.length;
+    }
+    function analyze(item) {
+      if (!item.available || item.bars.length < 55) return {available:false};
+      const closes=item.bars.map(b=>b.c);
+      const fast=ema(closes,20), slow=ema(closes,50), rv=rsi(closes), av=atr(item.bars);
+      const px=closes[closes.length-1];
+      const volWindow=item.bars.slice(-20);
+      const quoteVolume=volWindow.reduce((a,b)=>a+b.q,0);
+      const avgQuote=quoteVolume/volWindow.length;
+      const currentQuote=item.bars[item.bars.length-1].q;
+      const relVol=avgQuote>0?currentQuote/avgQuote:NaN;
+      const lastMove=closes.length>1?(px/closes[closes.length-2]-1)*100:NaN;
+      let score=0;
+      score += px>slow?1:-1;
+      score += fast>slow?1:-1;
+      score += rv>=55?1:rv<=45?-1:0;
+      score += lastMove>0?1:lastMove<0?-1:0;
+      score += Number.isFinite(relVol)&&relVol>=1.2?(lastMove>=0?1:-1):0;
+      const bias=score>=2?'BULLISH':score<=-2?'BEARISH':'NEUTRAL';
+      const confidence=Math.min(95,50+Math.abs(score)*9);
+      const atrPct=av/px*100;
+      const regime=atrPct>=3.5?'HIGH VOLATILITY':px>slow?'UPTREND':px<slow?'DOWNTREND':'SIDEWAYS';
+      const quality=item.bars.length>=200?'HIGH':item.bars.length>=80?'MEDIUM':'LOW';
+      // Conservative dashboard setup filter. This is not the final validation gate.
+      const signal=score>=3 && fast>slow && px>slow && rv>=52 ? 'LONG' : score<=-3 && fast<slow && px<slow && rv<=48 ? 'SHORT' : 'WAIT';
+      const stop=signal==='LONG'?px-2*av:signal==='SHORT'?px+2*av:NaN;
+      const target=signal==='LONG'?px+4*av:signal==='SHORT'?px-4*av:NaN;
+      return {available:true,px,fast,slow,rsi:rv,atr:av,atrPct,relVol,lastMove,quoteVolume,score,bias,confidence,regime,quality,signal,stop,target,bars:item.bars.length};
+    }
+
+    function renderRows() {
+      const q=$('searchInput').value.trim().toUpperCase();
+      const list=assets.filter(a => (filter==='ALL'||a.g===filter) && a.s.includes(q));
+      $('marketRows').innerHTML='';
+      if(!list.length){$('marketRows').innerHTML='<tr><td colspan="8" class="loading">Tidak ada simbol cocok.</td></tr>';return;}
+      list.forEach(asset => {
+        const item=state.get(asset.s), m=analyze(item);
+        const tr=document.createElement('tr');
+        if(asset.s===selected) tr.classList.add('selected');
+        tr.addEventListener('click',()=>selectAsset(asset.s));
+        const price=m.available?fmt(m.px, m.px<1?8:4):'—';
+        const change=item.ticker?Number(item.ticker.priceChangePercent):NaN;
+        const changeClass=change>0?'positive':change<0?'negative':'neutral';
+        const bias=m.available?m.bias:'N/A';
+        const biasClass=bias==='BULLISH'?'positive':bias==='BEARISH'?'negative':'warn';
+        const signal=m.available?m.signal:'N/A';
+        const signalClass=signal==='LONG'?'signal-long':signal==='SHORT'?'signal-short':'signal-wait';
+        const vol=item.ticker?Number(item.ticker.quoteVolume):NaN;
+        tr.innerHTML=`<td><span class="asset-name">${asset.s}</span><span class="asset-group">${asset.g}</span></td><td>${price}</td><td class="${changeClass}">${pct(change)}</td><td>${Number.isFinite(vol)?fmt(vol,0):'—'}</td><td>${m.available?m.rsi.toFixed(1):'—'}</td><td><span class="tag ${biasClass}">${bias}</span></td><td><span class="tag ${signalClass}">${signal}</span></td><td>${item.available?'<span class="positive">LIVE</span>':'<span class="warn">N/A</span>'}</td>`;
+        $('marketRows').appendChild(tr);
+      });
+    }
+    function renderSelected() {
+      const item=state.get(selected), m=analyze(item);
+      $('selectedSub').textContent=`${selected} · ${interval} · ${m.available?m.bars+' candles':'data belum tersedia'} · setup ${m.available?m.signal:'N/A'}`;
+      $('selectedGate').textContent='WAIT · VALIDATION';
+      $('selectedGate').className='tag warn';
+      if (!m.available) {
+        ['selectedBias','selectedScore','selectedRsi','selectedAtr','selectedRegime','selectedQuality','selectedSetup','selectedStop','selectedTarget'].forEach(id=>$(id).textContent='N/A');
+        $('evidenceTrend').textContent='DATA UNAVAILABLE';$('evidenceVolume').textContent='DATA UNAVAILABLE';$('evidenceRegime').textContent='DATA UNAVAILABLE';
+        $('stageMarket').textContent='UNAVAILABLE';
+        return;
+      }
+      $('selectedBias').textContent=m.bias;
+      $('selectedBias').className='mini-value '+(m.bias==='BULLISH'?'positive':m.bias==='BEARISH'?'negative':'neutral');
+      $('selectedScore').textContent=`${m.confidence}/100`;
+      $('selectedRsi').textContent=m.rsi.toFixed(1);
+      $('selectedAtr').textContent=`${m.atrPct.toFixed(2)}%`;
+      $('selectedRegime').textContent=m.regime;
+      $('selectedQuality').textContent=m.quality;
+      $('selectedSetup').textContent=m.signal==='LONG'?'LONG SETUP':m.signal==='SHORT'?'SHORT SETUP':'WAIT';
+      $('selectedSetup').className='mini-value '+(m.signal==='LONG'?'positive':m.signal==='SHORT'?'negative':'warn');
+      $('selectedStop').textContent=Number.isFinite(m.stop)?fmt(m.stop,m.px<1?8:4):'—';
+      $('selectedTarget').textContent=Number.isFinite(m.target)?fmt(m.target,m.px<1?8:4):'—';
+      $('evidenceTrend').textContent=`${m.bias} · ${m.score>0?'+':''}${m.score} rule score`;
+      $('evidenceVolume').textContent=Number.isFinite(m.relVol)?`${m.relVol.toFixed(2)}x candle avg`:'LIMITED';
+      $('evidenceRegime').textContent=m.regime;
+      $('stageMarket').textContent='RECEIVED';
+    }
+    function renderStats() {
+      const items=[...state.values()];
+      const available=items.filter(a=>a.available).length;
+      const analyzed=items.map(analyze).filter(m=>m.available);
+      $('liveCount').textContent=available;
+      $('missingCount').textContent=assets.length-available;
+      $('assetCount').textContent=assets.length;
+      $('longCount').textContent=analyzed.filter(m=>m.signal==='LONG').length;
+      $('shortCount').textContent=analyzed.filter(m=>m.signal==='SHORT').length;
+    }
+    function renderAll() {
+      renderStats();renderRows();renderSelected();
+    }
+    function selectAsset(symbol) {
+      selected=symbol;
+      mountChart(selected);
+      renderAll();
+    }
+    function renderAgents() {
+      $('agentGrid').innerHTML='';
+      agentNames.forEach(([n,name,source])=>{
+        const div=document.createElement('div');div.className='agent';
+        const unavailable=['LIMITED','UNAVAILABLE','Pine Tester'].includes(source);
+        div.innerHTML=`<b>AGENT ${n} · ${name}</b><span>${source}${unavailable?' · NOT VERIFIED':' · RULE INPUT'}</span>`;
+        $('agentGrid').appendChild(div);
+      });
+    }
+    $('filters').addEventListener('click',event=>{
+      const btn=event.target.closest('button[data-filter]');if(!btn)return;
+      filter=btn.dataset.filter;
+      [...$('filters').querySelectorAll('.filter')].forEach(b=>b.classList.toggle('active',b===btn));
+      renderRows();
+    });
+    $('searchInput').addEventListener('input',renderRows);
+    $('refreshBtn').addEventListener('click',()=>reloadMarket(true));
+    $('intervalSelect').addEventListener('change',event=>{
+      interval=event.target.value;mountChart(selected);reloadMarket(false);
+    });
+    $('clock').textContent=timeNow();
+    setInterval(()=>$('clock').textContent=timeNow(),1000);
+    renderAgents();
+    mountChart(selected);
+    reloadMarket(true);
+    window.addEventListener('beforeunload',closeSocket);
+  })();
+  </script>
+</body>
+</html>
